@@ -1,0 +1,29 @@
+
+DFAMiner - Phase Two
+Sample Inputs and Outputs
+==========================
+
+Positive Samples:
+000
+001
+
+Negative Samples:
+10
+
+Classification Results:
+000 -> Positive
+001 -> Positive
+10  -> Negative
+11  -> Unknown
+
+Construction Statistics:
+States Created: 7
+Final States: 6
+States Merged: 1
+
+Automated Testing:
+Total Tests: 6
+Passed: 6
+Failed: 0
+
+Status: All tests passed successfully.
