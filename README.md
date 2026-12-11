@@ -1,89 +1,49 @@
-
 # DFAMiner - Phase Two
 
 ## 1. Project Overview
 
-This project is an educational Python implementation inspired by the research paper:
+This project implements an educational simplified version of incremental construction and three-valued classification of a Three-Valued Deterministic Finite Automaton (3DFA) from labelled sample strings.
 
-**DFAMiner: Mining Minimal Separating DFAs from Labelled Samples**
-
-The project demonstrates incremental construction of a Three-Valued Deterministic Finite Automaton (3DFA) using labelled positive and negative samples.
-
-The automaton classifies input strings into three categories:
-- Positive
-- Negative
-- Unknown
-
-## 2. Research Paper Information
+The implementation is inspired by the following research paper:
 
 - **Title:** DFAMiner: Mining Minimal Separating DFAs from Labelled Samples
 - **Authors:** Daniele Dell'Erba, Yong Li, and Sven Schewe
-- **Conference:** Formal Methods 2024
-- **Publisher:** Springer Nature
-- **Publication Year:** 2024
+- **Conference / Year:** Formal Methods 2024 (Springer Nature)
 - **DOI:** https://doi.org/10.1007/978-3-031-71177-0_4
 - **Paper Link:** https://link.springer.com/chapter/10.1007/978-3-031-71177-0_4
 
-## 3. Project Objectives
+## 2. Main Features
 
-- Understand the main concepts of DFA and labelled samples.
-- Construct an automaton from positive and negative examples.
-- Apply incremental construction using common prefixes.
-- Merge equivalent states using a register.
-- Classify input strings.
-- Test the implementation using different test cases.
+- Incremental construction of automaton states from labelled samples.
+- Three-valued classification: Positive, Negative, and Unknown.
+- State registration and merging.
+- Explicit transition tracking.
+- Self-loop detection and logging.
+- Backtracking during state registration and path exploration.
+- Cycle detection to prevent infinite recursive revisits.
 
-## 4. Technologies Used
+## 3. Transitions, Self-Loops, and Backtracking
 
-- Python 3
-- Visual Studio Code
-- Python unittest library
+- **Transitions:** The implementation tracks transitions between states using input symbols.
+- **Self-Loops:** A self-loop occurs when a state has a transition back to itself. The `get_self_loops()` function identifies these transitions.
+- **Backtracking:** The `replace_or_register()` function handles recursive state registration and merging. The `backtrack_search_paths()` function performs depth-first path exploration and records backtracking steps.
+- **Cycle Detection:** A recursion-path check prevents repeatedly visiting a state during recursive registration.
 
-## 5. Main Features
+## 4. Simplifications and Differences from the Original Paper
 
-- Positive and negative sample processing.
-- Lexicographical sorting of labelled samples.
-- Common prefix detection.
-- Incremental state construction.
-- Equivalent state merging.
-- Three-valued classification.
-- Automated testing.
+The original DFAMiner framework uses more advanced techniques to search for minimal separating DFAs, including SAT/SMT-based methods and automata-learning techniques.
 
-## 6. Sample Input
+This project is an educational simplification. It uses incremental prefix-based construction and state merging on finite labelled string sets, implemented using Python's standard library. It does not implement the complete original DFAMiner framework or guarantee globally minimal separating automata.
 
-Positive Samples:
-- 000
-- 001
+## 5. Project Files
 
-Negative Samples:
-- 10
+- `main.py` — Main implementation, including the State and DFAMiner classes.
+- `test_dfaminer.py` — Automated unit tests.
+- `sample_output.txt` — Sample inputs, classification results, and construction statistics.
+- `test_results.txt` — Recorded test execution results.
+- `.gitignore` — Files and folders excluded from Git tracking.
 
-## 7. Sample Output
-
-| Input | Expected Classification |
-|-------|-------------------------|
-| 000   | Positive                |
-| 001   | Positive                |
-| 10    | Negative                |
-| 11    | Unknown                 |
-
-## 8. Construction Statistics
-
-For the example above:
-
-- States Created: 7
-- Final States: 6
-- States Merged: 1
-
-## 9. Project Structure
-
-DFAMiner_Phase2/
-- main.py
-- test_dfaminer.py
-- README.md
-- sample_output.txt
-
-## 10. How to Run the Project
+## 6. How to Run
 
 Run the main program:
 
@@ -94,32 +54,32 @@ python main.py
 Run the automated tests:
 
 ```bash
-python -m unittest -v
+python -m unittest -v test_dfaminer.py
 ```
 
-## 11. Testing
+## 7. Testing Results
 
-The project includes six automated tests:
+The project includes 8 automated unit tests covering:
 
-1. Basic positive and negative classification.
+1. Basic classification.
 2. Unknown sample classification.
-3. Equivalent state merging.
-4. Different sample combinations.
-5. Prefix sample handling.
-6. Conflicting label detection.
+3. State merging.
+4. Multiple samples.
+5. Prefix samples.
+6. Conflicting labels.
+7. Transitions, self-loops, and backtracking.
+8. Cycle handling during recursive state registration.
 
-All six tests passed successfully in the current test run.
+**Latest Test Result:**
+- Total Tests: 8
+- Passed: 8
+- Failed: 0
 
-## 12. Implementation Limitations
+## 8. Submission Information
 
-This project is an educational and simplified implementation inspired by the original research paper.
+- **Project:** Introduction to Theoretical Computer Science — Phase Two
+- **Submission Type:** Individual Project
+- **Submission Period:** December 7–12, 2026
+- **Individual Discussion:** December 13, 2026
 
-It demonstrates incremental construction, common prefix processing, and equivalent state merging.
-
-However, it does not implement the complete original DFAMiner system or its SAT-based minimization procedure.
-
-## 13. Conclusion
-
-This project provides a practical demonstration of automata theory concepts and an educational implementation inspired by the DFAMiner research.
-
-It helps illustrate how labelled samples can be used to construct and simplify a three-valued automaton.
+The final GitHub repository contains the implementation, documentation, test cases, and sample output.

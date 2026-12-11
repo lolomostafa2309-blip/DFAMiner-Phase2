@@ -1,0 +1,26 @@
+DFAMiner - Phase Two
+Automated Test Results
+======================
+
+Test Framework: Python unittest
+Test File: test_dfaminer.py
+
+Test Cases:
+1. test_basic_classification .................... ok
+2. test_unknown_sample .......................... ok
+3. test_state_merging ............................ ok
+4. test_multiple_samples ......................... ok
+5. test_prefix_samples ........................... ok
+6. test_conflicting_labels ...................... ok
+7. test_transitions_self_loops_and_backtracking .. ok
+8. test_replace_or_register_handles_cycles ....... ok
+
+Test Summary:
+Total Tests: 8
+Passed: 8
+Failed: 0
+Errors: 0
+
+Final Status: OK
+
+All automated tests passed successfully.

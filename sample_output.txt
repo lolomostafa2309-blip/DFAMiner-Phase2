@@ -1,4 +1,3 @@
-
 DFAMiner - Phase Two
 Sample Inputs and Outputs
 ==========================
@@ -21,9 +20,15 @@ States Created: 7
 Final States: 6
 States Merged: 1
 
+Features Included:
+- Explicit state transitions tracking
+- Self-loop detection and logging
+- Backtracking during state merging and path search
+- Cycle detection during recursive state registration
+
 Automated Testing:
-Total Tests: 6
-Passed: 6
+Total Tests: 8
+Passed: 8
 Failed: 0
 
 Status: All tests passed successfully.
